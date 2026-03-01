@@ -9,6 +9,11 @@ class Claudemix < Formula
   depends_on "git"
 
   def install
+    # Install shell completions before moving everything to libexec
+    bash_completion.install "completions/claudemix.bash" => "claudemix"
+    zsh_completion.install "completions/claudemix.zsh" => "_claudemix"
+    fish_completion.install "completions/claudemix.fish" => "claudemix.fish"
+
     # Install the whole project tree into libexec so the script's
     # symlink-resolving CLAUDEMIX_HOME logic finds lib/*.sh correctly
     libexec.install Dir["*"]
@@ -18,11 +23,6 @@ class Claudemix < Formula
       #!/bin/bash
       exec "#{libexec}/bin/claudemix" "$@"
     SH
-
-    # Shell completions
-    bash_completion.install "completions/claudemix.bash" => "claudemix"
-    zsh_completion.install "completions/claudemix.zsh" => "_claudemix"
-    fish_completion.install "completions/claudemix.fish" => "claudemix.fish"
   end
 
   def caveats
